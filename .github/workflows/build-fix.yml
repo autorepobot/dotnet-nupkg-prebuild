@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 JieXu and Duhs
 # SPDX-License-Identifier: BSD-3-Clause
 
-name: Build .NET Linux and Windows Mono nupkgs
+name: Build .NET Linux and Windows Mono nupkgs fix
 
 run-name: "Build .NET nupkgs : ${{ inputs.branch }}"
 
