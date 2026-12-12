@@ -406,6 +406,24 @@ jobs:
             throw 'Expected Mono EventPipe code not found.'
         }
 
+        $path = 'C:\dotnet\src\runtime\src\native\eventpipe\ep.c'
+        $content = [System.IO.File]::ReadAllText($path)
+
+        $old = 'return ep_session_provider_list_find_by_name (ep_session_provider_list_get_providers (ep_session_get_providers (session)), ep_config_get_sample_profiler_provider_name_utf8 ());'
+        $new = 'return ep_session_provider_list_find_by_name (ep_session_provider_list_get_providers (ep_session_get_providers (session)), ep_config_get_sample_profiler_provider_name_utf8 ()) != NULL;'
+
+        if ($content.Contains($old)) {
+            $content = $content.Replace($old, $new)
+            [System.IO.File]::WriteAllText(
+                $path,
+                $content,
+                [System.Text.UTF8Encoding]::new($false)
+            )
+        }
+        elseif (-not $content.Contains($new)) {
+            throw 'Expected EventPipe sampling code not found.'
+        }
+
     - name: Build Windows Mono runtime and packages
       shell: pwsh
       run: |
